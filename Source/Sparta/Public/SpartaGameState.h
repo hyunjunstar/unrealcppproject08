@@ -50,6 +50,18 @@ public:
     void EndLevel();
 
     void UpdateHUD();
+
+    UPROPERTY(VisibleAnyWhere, BlueprintReadOnly, Category = "Wave")
+    int32 CurrentWaveIndex;
+    UPROPERTY(VisibleAnyWhere, BlueprintReadOnly, Category = "Level")
+    int32 MaxWaves;
+
+    int32 ItemToSpawn;
+
+    void StartWave();
+    void OnWaveTimeUp();
+    void EndWave();
+    
     
 };
 
