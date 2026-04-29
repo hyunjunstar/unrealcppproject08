@@ -1,0 +1,5 @@
+,ItemName,ItemClass,Spawnchance
+SmallCoinItem,SmallCoinItem,/Script/Engine.Blueprint'/Game/Blueprints/BP_SmallCoinItem.BP_SmallCoinItem_C',30
+BigCoinItem,BigCoinItem,/Script/Engine.Blueprint'/Game/Blueprints/BP_BigCoinItem.BP_BigCoinItem_C',10
+MineItem,MineItem,/Script/Engine.Blueprint'/Game/Blueprints/BP_MineItem.BP_MineItem_C',45
+HealingItem,HealingItem,/Script/Engine.Blueprint'/Game/Blueprints/BP_HealingItem.BP_HealingItem_C',15

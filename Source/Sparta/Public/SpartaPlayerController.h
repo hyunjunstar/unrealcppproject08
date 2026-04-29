@@ -8,6 +8,8 @@
 
 class UInputMappingContext; // IMC 관련 전방 선언
 class UInputAction; // IA 관련 전방 선언
+class USpartaHUDWidget; // HUDWidget 클래스 전방 선언
+class USpartaMainMenuWidget; // 메인메뉴Widget 클래스 전방 선언
 
 UCLASS()
 class SPARTA_API ASpartaPlayerController : public APlayerController
@@ -17,42 +19,67 @@ class SPARTA_API ASpartaPlayerController : public APlayerController
 public:
     ASpartaPlayerController();
 
-    // 에디터에서 세팅할 IMC
+    // 에디터 입력 매핑 컨텍스트
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
     UInputMappingContext* InputMappingContext;
-    // IA_Move를 지정할 변수
+
+    // 이동 입력 액션
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
     UInputAction* MoveAction;
-    // IA_Jump를 지정할 변수
+
+    // 점프 입력 액션
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
     UInputAction* JumpAction;
-    // IA_Look를 지정할 변수
+
+    // 시점 회전 입력 액션
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
     UInputAction* LookAction;
-    // IA_Sprint를 지정할 변수
+
+    // 달리기 입력 액션
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
     UInputAction* SprintAction;
 
+    // HUD 위젯 블루프린트 클래스
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HUD")
-    TSubclassOf<UUserWidget> HUDWidgetClass;
+    TSubclassOf<USpartaHUDWidget> HUDWidgetClass;
+
+    // 실제 생성된 HUD 위젯 인스턴스
     UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "HUD")
-    UUserWidget* HUDWidgetInstance;
+    USpartaHUDWidget* HUDWidgetInstance;
 
-    UFUNCTION(BlueprintPure, Category ="HUD")
-    UUserWidget* GetHUDWidget() const;
+    // HUD 위젯 반환
+    UFUNCTION(BlueprintPure, Category = "HUD")
+    USpartaHUDWidget* GetHUDWidget() const;
 
+    // 메인 메뉴 위젯 블루프린트 클래스
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Menu")
-    TSubclassOf<UUserWidget> MainMenuWidgetClass;
-    UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Menu")
-    UUserWidget* MainMenuWidgetInstance;
+    TSubclassOf<USpartaMainMenuWidget> MainMenuWidgetClass;
 
+    // 실제 생성된 메인 메뉴 위젯 인스턴스
+    UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Menu")
+    USpartaMainMenuWidget* MainMenuWidgetInstance;
+
+    // 게임 HUD 표시
     UFUNCTION(BlueprintCallable, Category = "Menu")
     void ShowGameHUD();
+
+    // 메인 메뉴 또는 게임오버 메뉴 표시
     UFUNCTION(BlueprintCallable, Category = "Menu")
     void ShowMainMenu(bool bIsRestart);
+
+    // 게임 시작 또는 재시작
     UFUNCTION(BlueprintCallable, Category = "Menu")
     void StartGame();
 
+    // 메인 메뉴 맵으로 이동
+    UFUNCTION(BlueprintCallable, Category = "Menu")
+    void ReturnToMainMenu();
+
+    // 게임 종료
+    UFUNCTION(BlueprintCallable, Category = "Menu")
+    void QuitGame();
+
 protected:
+    // 게임 시작 시 입력 매핑 및 메뉴 표시 처리
     virtual void BeginPlay() override;
 };

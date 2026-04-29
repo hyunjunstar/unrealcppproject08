@@ -29,12 +29,11 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "UI")
     UWidgetComponent* OverHeadWidget;
 
-
-    UFUNCTION(BlueprintPure, Category = "Health")
-    float GetHealth() const;
-
     UFUNCTION(BlueprintCallable, Category = "Health")
     void AddHealth(float Amount);
+
+    float GetHealth() const;
+    float GetMaxHealth() const;
 
 
 protected:
@@ -70,6 +69,8 @@ protected:
     void OnDeath();
 
     void UpdateOverHeadHP();
+
+
 
 private:
     float NormalSpeed; // 기본 걷기 속도

@@ -8,6 +8,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/WidgetComponent.h"
 #include "Components/TextBlock.h"
+#include "Components/ProgressBar.h"
 #include "SpartaGameState.h"
 
 ASpartaCharacter::ASpartaCharacter()
@@ -192,15 +193,15 @@ void ASpartaCharacter::StopSprint(const FInputActionValue& value)
     }
 }
 
-float ASpartaCharacter::GetHealth() const
-{
-    return Health;
-}
-
+//float ASpartaCharacter::GetHealth() const
+//{
+//    return Health;
+//}
+//
 void ASpartaCharacter::AddHealth(float Amount)
 {
     Health = FMath::Clamp(Health + Amount, 0.0f, MaxHealth);
-    UE_LOG(LogTemp, Warning, TEXT("체력 회복:, %f"), Health);
+    UE_LOG(LogTemp, Warning, TEXT("체력 회복: %.1f"), Health);
     UpdateOverHeadHP();
 }
 
@@ -218,7 +219,7 @@ float ASpartaCharacter::TakeDamage(
         DamageCauser);
 
     Health = FMath::Clamp(Health - DamageAmount, 0.0f, MaxHealth);
-    UE_LOG(LogTemp, Warning, TEXT("체력 감소:, %f"), Health);
+    UE_LOG(LogTemp, Warning, TEXT("체력 감소: %.1f"), Health);
     UpdateOverHeadHP();
 
     if (Health <= 0.0f)
@@ -250,4 +251,20 @@ void ASpartaCharacter::UpdateOverHeadHP()
     {
         HPText->SetText(FText::FromString(FString::Printf(TEXT("%.0f / %.0f"), Health, MaxHealth)));
     }
+
+    if (UProgressBar* HPBar = Cast<UProgressBar>(OverHeadWidgetInstance->GetWidgetFromName(TEXT("OverHeadHPBar"))))
+    {
+        const float HealthPercent = MaxHealth > 0.0f ? Health / MaxHealth : 0.0f;
+        HPBar->SetPercent(HealthPercent);
+    }
+}
+
+float ASpartaCharacter::GetHealth() const
+{
+    return Health;
+}
+
+float ASpartaCharacter::GetMaxHealth() const
+{
+    return MaxHealth;
 }
